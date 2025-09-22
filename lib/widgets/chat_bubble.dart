@@ -47,7 +47,7 @@ class ChatBubble extends StatelessWidget {
                   borderRadius: _getBorderRadius(),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 2,
                       offset: const Offset(0, 1),
                     ),
@@ -182,7 +182,7 @@ class ChatBubble extends StatelessWidget {
   Color _getBubbleColor(bool isDarkMode) {
     if (isCurrentUser) {
       return isDarkMode
-          ? AppConstants.primaryColor.withOpacity(0.8)
+          ? AppConstants.primaryColor.withValues(alpha: 0.8)
           : AppConstants.chatBubbleSent; // WhatsApp sent message color
     } else {
       return isDarkMode
@@ -206,7 +206,7 @@ class ChatBubble extends StatelessWidget {
       return isDarkMode ? Colors.white70 : AppConstants.textColorSecondary;
     } else {
       return isDarkMode
-          ? AppConstants.textColorDark.withOpacity(0.7)
+          ? AppConstants.textColorDark.withValues(alpha: 0.7)
           : AppConstants.textColorSecondary;
     }
   }

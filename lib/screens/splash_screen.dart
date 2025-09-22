@@ -109,7 +109,7 @@ class _SplashScreenState extends State<SplashScreen>
                         AppConstants.darkSurfaceColor,
                       ]
                     : [
-                        AppConstants.primaryColor.withOpacity(0.1),
+                        AppConstants.primaryColor.withValues(alpha: 0.1),
                         AppConstants.backgroundColor,
                       ],
               ),
@@ -131,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
                           borderRadius: BorderRadius.circular(30),
                           boxShadow: [
                             BoxShadow(
-                              color: AppConstants.primaryColor.withOpacity(0.3),
+                              color: AppConstants.primaryColor.withValues(alpha: 0.3),
                               blurRadius: 20,
                               spreadRadius: 5,
                             ),
@@ -174,7 +174,7 @@ class _SplashScreenState extends State<SplashScreen>
                       style: TextStyle(
                         fontSize: 16,
                         color: isDarkMode
-                            ? AppConstants.textColorDark.withOpacity(0.8)
+                            ? AppConstants.textColorDark.withValues(alpha: 0.8)
                             : AppConstants.textColorSecondary,
                         letterSpacing: 0.5,
                       ),
@@ -203,7 +203,7 @@ class _SplashScreenState extends State<SplashScreen>
                       style: TextStyle(
                         fontSize: 14,
                         color: isDarkMode
-                            ? AppConstants.textColorDark.withOpacity(0.7)
+                            ? AppConstants.textColorDark.withValues(alpha: 0.7)
                             : AppConstants.textColorSecondary,
                       ),
                     ),

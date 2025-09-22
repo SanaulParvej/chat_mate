@@ -157,7 +157,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   otherUser.isOnline ? 'Online' : 'Offline',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                   ),
                 ),
             ],
@@ -346,7 +346,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   hintText: 'Type a message...',
                   hintStyle: TextStyle(
                     color: isDarkMode
-                        ? AppConstants.textColorDark.withOpacity(0.6)
+                        ? AppConstants.textColorDark.withValues(alpha: 0.6)
                         : AppConstants.textColorSecondary,
                   ),
                   border: OutlineInputBorder(

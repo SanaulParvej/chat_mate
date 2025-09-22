@@ -41,7 +41,6 @@ class ChatProvider extends ChangeNotifier {
   Future<void> initializeChats(String userId) async {
     try {
       if (kDebugMode) {
-        print('ChatProvider: Initializing chats for user: $userId');
       }
       _setLoading(true);
       _clearError();
@@ -50,12 +49,10 @@ class ChatProvider extends ChangeNotifier {
       await _loadUsers(userId);
 
       if (kDebugMode) {
-        print('ChatProvider: Initialization complete');
       }
     } catch (e) {
       _setError('Failed to initialize chats: $e');
       if (kDebugMode) {
-        print('ChatProvider: Initialization failed: $e');
       }
     } finally {
       _setLoading(false);
@@ -66,14 +63,12 @@ class ChatProvider extends ChangeNotifier {
   void _loadUserChats(String userId) {
     try {
       if (kDebugMode) {
-        print('ChatProvider: Loading chats for user: $userId');
       }
 
       _chatsSubscription?.cancel();
       _chatsSubscription = _firestoreService.getUserChats(userId).listen(
         (chats) {
           if (kDebugMode) {
-            print('ChatProvider: Received ${chats.length} chats');
           }
           _chats = chats;
           notifyListeners();
@@ -81,14 +76,12 @@ class ChatProvider extends ChangeNotifier {
         onError: (error) {
           _setError('Failed to load chats: $error');
           if (kDebugMode) {
-            print('Error loading chats: $error');
           }
         },
       );
     } catch (e) {
       _setError('Failed to initialize chats');
       if (kDebugMode) {
-        print('Error initializing chats: $e');
       }
     }
   }
@@ -102,7 +95,6 @@ class ChatProvider extends ChangeNotifier {
     } catch (e) {
       _setError('Failed to load users');
       if (kDebugMode) {
-        print('Error loading users: $e');
       }
     }
   }
@@ -114,7 +106,6 @@ class ChatProvider extends ChangeNotifier {
     } catch (e) {
       _setError('Failed to search users');
       if (kDebugMode) {
-        print('Error searching users: $e');
       }
       return [];
     }
@@ -130,14 +121,12 @@ class ChatProvider extends ChangeNotifier {
           await _firestoreService.createOrGetChat(currentUserId, otherUserId);
 
       if (kDebugMode) {
-        print('Chat started/retrieved: $chatId');
       }
 
       return chatId;
     } catch (e) {
       _setError('Failed to start chat');
       if (kDebugMode) {
-        print('Error starting chat: $e');
       }
       return null;
     } finally {
@@ -163,18 +152,15 @@ class ChatProvider extends ChangeNotifier {
         onError: (error) {
           _setError('Failed to load messages: $error');
           if (kDebugMode) {
-            print('Error loading messages: $error');
           }
         },
       );
 
       if (kDebugMode) {
-        print('Opened chat: $chatId');
       }
     } catch (e) {
       _setError('Failed to open chat');
       if (kDebugMode) {
-        print('Error opening chat: $e');
       }
     }
   }
@@ -211,14 +197,12 @@ class ChatProvider extends ChangeNotifier {
       await _firestoreService.sendMessage(message);
 
       if (kDebugMode) {
-        print('Message sent successfully: ${message.id}');
       }
 
       return true;
     } catch (e) {
       _setError('Failed to send message');
       if (kDebugMode) {
-        print('Error sending message: $e');
       }
       return false;
     }
@@ -253,7 +237,6 @@ class ChatProvider extends ChangeNotifier {
         await _firestoreService.sendMessage(message);
 
         if (kDebugMode) {
-          print('Image message sent successfully: ${message.id}');
         }
 
         return true;
@@ -263,7 +246,6 @@ class ChatProvider extends ChangeNotifier {
     } catch (e) {
       _setError('Failed to send image');
       if (kDebugMode) {
-        print('Error sending image: $e');
       }
       return false;
     } finally {
@@ -277,7 +259,6 @@ class ChatProvider extends ChangeNotifier {
       await _firestoreService.markMessageAsRead(chatId, messageId);
     } catch (e) {
       if (kDebugMode) {
-        print('Error marking message as read: $e');
       }
     }
   }
@@ -290,7 +271,6 @@ class ChatProvider extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error marking all messages as read: $e');
       }
     }
   }
@@ -342,14 +322,12 @@ class ChatProvider extends ChangeNotifier {
       await _firestoreService.deleteMessage(chatId, messageId);
 
       if (kDebugMode) {
-        print('Message deleted successfully: $messageId');
       }
 
       return true;
     } catch (e) {
       _setError('Failed to delete message');
       if (kDebugMode) {
-        print('Error deleting message: $e');
       }
       return false;
     }
@@ -361,7 +339,6 @@ class ChatProvider extends ChangeNotifier {
       return await _firestoreService.getUnreadMessageCount(chatId, userId);
     } catch (e) {
       if (kDebugMode) {
-        print('Error getting unread message count: $e');
       }
       return 0;
     }
@@ -393,7 +370,6 @@ class ChatProvider extends ChangeNotifier {
     } catch (e) {
       _setError('Failed to refresh chats');
       if (kDebugMode) {
-        print('Error refreshing chats: $e');
       }
     }
   }

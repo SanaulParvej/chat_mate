@@ -27,7 +27,6 @@ class AuthService {
       final cleanEmail = email.trim().toLowerCase();
 
       if (kDebugMode) {
-        print('Attempting to sign in with email: $cleanEmail');
       }
 
       final UserCredential result = await _auth.signInWithEmailAndPassword(
@@ -37,7 +36,6 @@ class AuthService {
 
       if (result.user != null) {
         if (kDebugMode) {
-          print('Sign in successful for user: ${result.user!.uid}');
         }
 
         // Check if user document exists in Firestore, create if not
@@ -68,12 +66,10 @@ class AuthService {
       return null;
     } on FirebaseAuthException catch (e) {
       if (kDebugMode) {
-        print('Firebase Auth Error - Code: ${e.code}, Message: ${e.message}');
       }
       throw _handleAuthException(e);
     } catch (e) {
       if (kDebugMode) {
-        print('Unknown sign in error: $e');
       }
       throw 'An unknown error occurred during sign in';
     }
@@ -108,12 +104,10 @@ class AuthService {
       return null;
     } on FirebaseAuthException catch (e) {
       if (kDebugMode) {
-        print('Registration error: ${e.message}');
       }
       throw _handleAuthException(e);
     } catch (e) {
       if (kDebugMode) {
-        print('Unknown registration error: $e');
       }
       throw 'An unknown error occurred during registration';
     }
@@ -132,7 +126,6 @@ class AuthService {
       await _auth.signOut();
     } catch (e) {
       if (kDebugMode) {
-        print('Sign out error: $e');
       }
       throw 'Failed to sign out';
     }
@@ -144,12 +137,10 @@ class AuthService {
       await _auth.sendPasswordResetEmail(email: email.trim());
     } on FirebaseAuthException catch (e) {
       if (kDebugMode) {
-        print('Password reset error: ${e.message}');
       }
       throw _handleAuthException(e);
     } catch (e) {
       if (kDebugMode) {
-        print('Unknown password reset error: $e');
       }
       throw 'An unknown error occurred during password reset';
     }
@@ -167,7 +158,6 @@ class AuthService {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Profile update error: $e');
       }
       throw 'Failed to update profile';
     }
@@ -185,7 +175,6 @@ class AuthService {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Account deletion error: $e');
       }
       throw 'Failed to delete account';
     }
@@ -240,7 +229,6 @@ class AuthService {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Email verification error: $e');
       }
       throw 'Failed to send email verification';
     }

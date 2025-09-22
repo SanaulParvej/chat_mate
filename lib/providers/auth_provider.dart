@@ -53,7 +53,6 @@ class AuthProvider extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error loading current user: $e');
       }
     }
   }
@@ -68,7 +67,6 @@ class AuthProvider extends ChangeNotifier {
       _clearError();
 
       if (kDebugMode) {
-        print('AuthProvider: Starting sign in process for $email');
       }
 
       final user = await AuthService.signInWithEmailAndPassword(
@@ -81,20 +79,17 @@ class AuthProvider extends ChangeNotifier {
         _isAuthenticated = true;
 
         if (kDebugMode) {
-          print('User signed in successfully: ${user.email}');
         }
 
         return true;
       }
 
       if (kDebugMode) {
-        print('Sign in failed: No user returned');
       }
       return false;
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('AuthProvider sign in error: $e');
       }
       return false;
     } finally {
@@ -123,7 +118,6 @@ class AuthProvider extends ChangeNotifier {
         _isAuthenticated = true;
 
         if (kDebugMode) {
-          print('User registered successfully: ${user.email}');
         }
 
         return true;
@@ -133,7 +127,6 @@ class AuthProvider extends ChangeNotifier {
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Registration error: $e');
       }
       return false;
     } finally {
@@ -151,12 +144,10 @@ class AuthProvider extends ChangeNotifier {
       _clearError();
 
       if (kDebugMode) {
-        print('User signed out successfully');
       }
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Sign out error: $e');
       }
     } finally {
       _setLoading(false);
@@ -172,14 +163,12 @@ class AuthProvider extends ChangeNotifier {
       await AuthService.resetPassword(email);
 
       if (kDebugMode) {
-        print('Password reset email sent to: $email');
       }
 
       return true;
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Password reset error: $e');
       }
       return false;
     } finally {
@@ -223,14 +212,12 @@ class AuthProvider extends ChangeNotifier {
       _currentUser = updatedUser;
 
       if (kDebugMode) {
-        print('User profile updated successfully');
       }
 
       return true;
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Profile update error: $e');
       }
       return false;
     } finally {
@@ -256,7 +243,6 @@ class AuthProvider extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error updating online status: $e');
       }
     }
   }
@@ -272,14 +258,12 @@ class AuthProvider extends ChangeNotifier {
       _isAuthenticated = false;
 
       if (kDebugMode) {
-        print('User account deleted successfully');
       }
 
       return true;
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Account deletion error: $e');
       }
       return false;
     } finally {
@@ -296,14 +280,12 @@ class AuthProvider extends ChangeNotifier {
       await AuthService.sendEmailVerification();
 
       if (kDebugMode) {
-        print('Email verification sent');
       }
 
       return true;
     } catch (e) {
       _setError(e.toString());
       if (kDebugMode) {
-        print('Email verification error: $e');
       }
       return false;
     } finally {
@@ -323,7 +305,6 @@ class AuthProvider extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error refreshing user data: $e');
       }
     }
   }

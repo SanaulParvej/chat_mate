@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
             borderRadius: BorderRadius.circular(25),
             boxShadow: [
               BoxShadow(
-                color: AppConstants.primaryColor.withOpacity(0.3),
+                color: AppConstants.primaryColor.withValues(alpha: 0.3),
                 blurRadius: 15,
                 spreadRadius: 2,
               ),
@@ -131,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
           style: TextStyle(
             fontSize: 16,
             color: isDarkMode
-                ? AppConstants.textColorDark.withOpacity(0.7)
+                ? AppConstants.textColorDark.withValues(alpha: 0.7)
                 : AppConstants.textColorSecondary,
           ),
         ),
@@ -216,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
           'Don\'t have an account? ',
           style: TextStyle(
             color: Theme.of(context).brightness == Brightness.dark
-                ? AppConstants.textColorDark.withOpacity(0.7)
+                ? AppConstants.textColorDark.withValues(alpha: 0.7)
                 : AppConstants.textColorSecondary,
           ),
         ),
@@ -238,9 +238,9 @@ class _LoginScreenState extends State<LoginScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.1),
+        color: Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.red.withOpacity(0.3)),
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

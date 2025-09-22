@@ -244,7 +244,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           style: TextStyle(
             fontSize: 16,
             color: isDarkMode
-                ? AppConstants.textColorDark.withOpacity(0.7)
+                ? AppConstants.textColorDark.withValues(alpha: 0.7)
                 : AppConstants.textColorSecondary,
           ),
         ),
@@ -263,7 +263,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: TextStyle(
                 fontSize: 14,
                 color: isDarkMode
-                    ? AppConstants.textColorDark.withOpacity(0.7)
+                    ? AppConstants.textColorDark.withValues(alpha: 0.7)
                     : AppConstants.textColorSecondary,
               ),
             ),
@@ -330,7 +330,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: isDarkMode
-                        ? AppConstants.textColorDark.withOpacity(0.7)
+                        ? AppConstants.textColorDark.withValues(alpha: 0.7)
                         : AppConstants.textColorSecondary,
                   ),
                 ),
@@ -442,9 +442,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.1),
+        color: Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.red.withOpacity(0.3)),
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

@@ -28,7 +28,6 @@ class StorageService {
         final String downloadUrl = await snapshot.ref.getDownloadURL();
 
         if (kDebugMode) {
-          print('Profile picture uploaded successfully: $downloadUrl');
         }
 
         return downloadUrl;
@@ -37,7 +36,6 @@ class StorageService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error uploading profile picture: $e');
       }
       throw 'Failed to upload profile picture';
     }
@@ -61,7 +59,6 @@ class StorageService {
         final String downloadUrl = await snapshot.ref.getDownloadURL();
 
         if (kDebugMode) {
-          print('Chat image uploaded successfully: $downloadUrl');
         }
 
         return downloadUrl;
@@ -70,7 +67,6 @@ class StorageService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error uploading chat image: $e');
       }
       throw 'Failed to upload image';
     }
@@ -83,11 +79,9 @@ class StorageService {
       await ref.delete();
 
       if (kDebugMode) {
-        print('File deleted successfully: $downloadUrl');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error deleting file: $e');
       }
       // Don't throw error for file deletion to avoid disrupting user experience
     }
@@ -111,7 +105,6 @@ class StorageService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error picking image: $e');
       }
       throw 'Failed to pick image';
     }
@@ -157,7 +150,6 @@ class StorageService {
         final String downloadUrl = await snapshot.ref.getDownloadURL();
 
         if (kDebugMode) {
-          print('File uploaded successfully: $downloadUrl');
         }
 
         return downloadUrl;
@@ -166,7 +158,6 @@ class StorageService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error uploading file with progress: $e');
       }
       throw 'Failed to upload file';
     }
@@ -178,11 +169,9 @@ class StorageService {
       await uploadTask.cancel();
 
       if (kDebugMode) {
-        print('Upload task cancelled');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error cancelling upload: $e');
       }
     }
   }
@@ -194,7 +183,6 @@ class StorageService {
       return await ref.getMetadata();
     } catch (e) {
       if (kDebugMode) {
-        print('Error getting file metadata: $e');
       }
       return null;
     }
@@ -208,7 +196,6 @@ class StorageService {
       return result.items;
     } catch (e) {
       if (kDebugMode) {
-        print('Error listing files: $e');
       }
       return [];
     }
@@ -245,7 +232,6 @@ class StorageService {
         final String downloadUrl = await snapshot.ref.getDownloadURL();
 
         if (kDebugMode) {
-          print('Compressed image uploaded successfully: $downloadUrl');
         }
 
         return downloadUrl;
@@ -254,7 +240,6 @@ class StorageService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error compressing and uploading image: $e');
       }
       throw 'Failed to upload compressed image';
     }

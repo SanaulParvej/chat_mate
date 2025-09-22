@@ -127,7 +127,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: AppConstants.primaryColor.withOpacity(0.3),
+                color: AppConstants.primaryColor.withValues(alpha: 0.3),
                 blurRadius: 10,
                 spreadRadius: 2,
               ),
@@ -145,7 +145,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           style: TextStyle(
             fontSize: 16,
             color: isDarkMode
-                ? AppConstants.textColorDark.withOpacity(0.7)
+                ? AppConstants.textColorDark.withValues(alpha: 0.7)
                 : AppConstants.textColorSecondary,
           ),
         ),
@@ -255,7 +255,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           'Already have an account? ',
           style: TextStyle(
             color: Theme.of(context).brightness == Brightness.dark
-                ? AppConstants.textColorDark.withOpacity(0.7)
+                ? AppConstants.textColorDark.withValues(alpha: 0.7)
                 : AppConstants.textColorSecondary,
           ),
         ),
@@ -277,9 +277,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.1),
+        color: Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.red.withOpacity(0.3)),
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'constants/app_constants.dart';
 import 'services/firebase_service.dart';
@@ -10,7 +11,15 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
-  await FirebaseService.initializeFirebase();
+  try {
+    await FirebaseService.initializeFirebase();
+  } catch (e) {
+    // Handle any Firebase initialization errors
+    if (kDebugMode) {
+      print(
+          'Firebase initialization error (app will continue without Firebase): $e');
+    }
+  }
 
   runApp(const ChatMateApp());
 }

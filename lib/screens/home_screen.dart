@@ -26,10 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
       final chatProvider = Provider.of<ChatProvider>(context, listen: false);
       if (authProvider.currentUserId != null) {
-        print('Initializing chats for user: ${authProvider.currentUserId}');
         chatProvider.initializeChats(authProvider.currentUserId!);
       } else {
-        print('No current user ID found, cannot initialize chats');
       }
     });
   }

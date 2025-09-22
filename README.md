@@ -92,7 +92,43 @@ lib/
    flutter pub get
    ```
 
-3. **Firebase Setup**
+3. **Set up App Icon (Optional but Recommended)**
+   
+   You can use any of the following methods to set your app icon:
+   
+   ### Option 1: Use the Provided Chat Icon
+   You can use the [chat.jpg](file:///Users/sanaulparvej/chat_mate/assets/icon/chat.jpg) file from your assets as the app icon:
+   
+   a. Run the automated script:
+   ```bash
+   chmod +x set_app_icon.sh
+   ./set_app_icon.sh
+   ```
+   
+   For detailed instructions, see [SET_CHAT_ICON_INSTRUCTIONS.md](SET_CHAT_ICON_INSTRUCTIONS.md)
+   
+   ### Option 2: Set a New Icon
+   If you have a new icon file:
+   
+   a. Run the update script with your new icon:
+   ```bash
+   chmod +x update_icon.sh
+   ./update_icon.sh path/to/your/new_icon.png
+   ```
+   
+   For detailed instructions, see [NEW_ICON_INSTRUCTIONS.md](NEW_ICON_INSTRUCTIONS.md)
+   
+   ### Option 3: Custom Icon Process
+   a. Create a 1024x1024 PNG icon
+   b. Save it as `assets/icon/icon.png`
+   c. Generate app icons for all platforms:
+   ```bash
+   flutter pub run flutter_launcher_icons:main
+   ```
+   
+   For detailed instructions, see [ICON_RESIZE_INSTRUCTIONS.md](ICON_RESIZE_INSTRUCTIONS.md)
+
+4. **Firebase Setup**
    
    a. Create a new Firebase project at [Firebase Console](https://console.firebase.google.com)
    
@@ -114,7 +150,7 @@ lib/
    }
    ```
 
-4. **Run the app**
+5. **Run the app**
    ```bash
    flutter run
    ```

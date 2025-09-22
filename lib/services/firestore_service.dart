@@ -22,11 +22,9 @@ class FirestoreService {
           .set(user.toMap());
 
       if (kDebugMode) {
-        print('User created successfully: ${user.uid}');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error creating user: $e');
       }
       throw 'Failed to create user profile';
     }
@@ -46,7 +44,6 @@ class FirestoreService {
       return null;
     } catch (e) {
       if (kDebugMode) {
-        print('Error getting user: $e');
       }
       throw 'Failed to get user data';
     }
@@ -61,11 +58,9 @@ class FirestoreService {
           .update(user.toMap());
 
       if (kDebugMode) {
-        print('User updated successfully: ${user.uid}');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error updating user: $e');
       }
       throw 'Failed to update user profile';
     }
@@ -87,11 +82,9 @@ class FirestoreService {
           .update(updateData);
 
       if (kDebugMode) {
-        print('User online status updated: $userId - $isOnline');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error updating online status: $e');
       }
       // Don't throw error for online status updates to avoid disrupting user experience
     }
@@ -110,7 +103,6 @@ class FirestoreService {
           .toList();
     } catch (e) {
       if (kDebugMode) {
-        print('Error getting all users: $e');
       }
       throw 'Failed to load users';
     }
@@ -134,7 +126,6 @@ class FirestoreService {
       return users;
     } catch (e) {
       if (kDebugMode) {
-        print('Error searching users: $e');
       }
       throw 'Failed to search users';
     }
@@ -149,11 +140,9 @@ class FirestoreService {
           .delete();
 
       if (kDebugMode) {
-        print('User deleted successfully: $userId');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error deleting user: $e');
       }
       throw 'Failed to delete user';
     }
@@ -200,13 +189,11 @@ class FirestoreService {
           .set(chat.toMap());
 
       if (kDebugMode) {
-        print('Chat created successfully: $chatId');
       }
 
       return chatId;
     } catch (e) {
       if (kDebugMode) {
-        print('Error creating/getting chat: $e');
       }
       throw 'Failed to create chat';
     }
@@ -242,11 +229,9 @@ class FirestoreService {
           .update(updateData);
 
       if (kDebugMode) {
-        print('Chat last message updated: $chatId');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error updating chat last message: $e');
       }
       // Don't throw error to avoid disrupting message sending
     }
@@ -268,7 +253,6 @@ class FirestoreService {
           .update(updateData);
     } catch (e) {
       if (kDebugMode) {
-        print('Error updating typing status: $e');
       }
       // Don't throw error for typing status updates
     }
@@ -290,11 +274,9 @@ class FirestoreService {
       await updateChatLastMessage(message.chatId, message);
 
       if (kDebugMode) {
-        print('Message sent successfully: ${message.id}');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error sending message: $e');
       }
       throw 'Failed to send message';
     }
@@ -323,11 +305,9 @@ class FirestoreService {
           .update({'isRead': true});
 
       if (kDebugMode) {
-        print('Message marked as read: $messageId');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error marking message as read: $e');
       }
       // Don't throw error for read status updates
     }
@@ -352,11 +332,9 @@ class FirestoreService {
       await batch.commit();
 
       if (kDebugMode) {
-        print('All messages marked as read for chat: $chatId');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error marking all messages as read: $e');
       }
       // Don't throw error for read status updates
     }
@@ -373,11 +351,9 @@ class FirestoreService {
           .delete();
 
       if (kDebugMode) {
-        print('Message deleted successfully: $messageId');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('Error deleting message: $e');
       }
       throw 'Failed to delete message';
     }
@@ -397,7 +373,6 @@ class FirestoreService {
       return querySnapshot.docs.length;
     } catch (e) {
       if (kDebugMode) {
-        print('Error getting unread message count: $e');
       }
       return 0;
     }

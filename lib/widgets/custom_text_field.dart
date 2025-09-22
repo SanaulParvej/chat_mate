@@ -73,19 +73,19 @@ class CustomTextField extends StatelessWidget {
         labelText: labelText,
         hintStyle: TextStyle(
           color: isDarkMode
-              ? AppConstants.textColorDark.withOpacity(0.6)
+              ? AppConstants.textColorDark.withValues(alpha: 0.6)
               : AppConstants.textColorSecondary,
         ),
         labelStyle: TextStyle(
           color: isDarkMode
-              ? AppConstants.textColorDark.withOpacity(0.8)
+              ? AppConstants.textColorDark.withValues(alpha: 0.8)
               : AppConstants.textColorSecondary,
         ),
         prefixIcon: prefixIcon != null
             ? Icon(
                 prefixIcon,
                 color: isDarkMode
-                    ? AppConstants.textColorDark.withOpacity(0.7)
+                    ? AppConstants.textColorDark.withValues(alpha: 0.7)
                     : AppConstants.textColorSecondary,
               )
             : null,
@@ -94,7 +94,7 @@ class CustomTextField extends StatelessWidget {
                 icon: Icon(
                   suffixIcon,
                   color: isDarkMode
-                      ? AppConstants.textColorDark.withOpacity(0.7)
+                      ? AppConstants.textColorDark.withValues(alpha: 0.7)
                       : AppConstants.textColorSecondary,
                 ),
                 onPressed: onSuffixIconPressed,

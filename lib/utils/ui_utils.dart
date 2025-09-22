@@ -32,7 +32,6 @@ class UIUtils {
     } catch (e) {
       // Fallback: print to console if ScaffoldMessenger is not available
       if (kDebugMode) {
-        print('SnackBar message: $message');
       }
     }
   }
